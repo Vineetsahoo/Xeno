@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
+
+const PAGE_SIZE = 10;
 
 export default function Customers() {
   const [customers, setCustomers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     api
@@ -20,6 +23,13 @@ export default function Customers() {
   const totalSpend = customers.reduce((sum, c) => sum + Number(c.total_spend ?? 0), 0);
   const totalOrders = customers.reduce((sum, c) => sum + Number(c.total_orders ?? 0), 0);
   const avgSpend = customers.length ? Math.round(totalSpend / customers.length) : 0;
+
+  const totalPages = Math.max(1, Math.ceil(customers.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageCustomers = useMemo(
+    () => customers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [customers, currentPage]
+  );
 
   return (
     <div>
@@ -56,7 +66,7 @@ export default function Customers() {
           </tr>
         </thead>
         <tbody>
-          {customers.map((c) => (
+          {pageCustomers.map((c) => (
             <tr key={c.customer_id}>
               <td>{c.name}</td>
               <td>{c.email}</td>
@@ -68,6 +78,37 @@ export default function Customers() {
           ))}
         </tbody>
       </table>
+
+      {totalPages > 1 && (
+        <nav className="pagination" aria-label="Customer pages">
+          <button
+            className="btn-ghost"
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+          >
+            Prev
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              className={n === currentPage ? '' : 'btn-ghost'}
+              onClick={() => setPage(n)}
+              aria-current={n === currentPage ? 'page' : undefined}
+            >
+              {n}
+            </button>
+          ))}
+
+          <button
+            className="btn-ghost"
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </div>
   );
 }

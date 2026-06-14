@@ -429,6 +429,29 @@ tbody tr:hover {
   letter-spacing: 0.05em;
 }
 
+/* ───────────────────────── Pagination ───────────────────────── */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  min-width: 38px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pagination button[aria-current='page'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
 /* ───────────────────────── Responsive ───────────────────────── */
 
 @media (max-width: 760px) {
