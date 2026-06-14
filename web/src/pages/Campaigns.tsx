@@ -16,7 +16,7 @@ export default function Campaigns() {
         <div className="row" style={{ justifyContent: 'space-between', margin: 0 }}>
           <h1>Campaigns</h1>
           <Link to="/campaigns/new">
-            <button>+ New campaign</button>
+            <button className="btn-ai">+ New campaign</button>
           </Link>
         </div>
         <p>Send a segment a message, then watch delivery and engagement roll in live.</p>

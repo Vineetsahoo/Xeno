@@ -79,7 +79,6 @@ export default function Customers() {
       {totalPages > 1 && (
         <nav className="pagination" aria-label="Customer pages">
           <button
-            className="btn-ghost"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
           >
@@ -89,7 +88,6 @@ export default function Customers() {
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
             <button
               key={n}
-              className={n === currentPage ? '' : 'btn-ghost'}
               onClick={() => setPage(n)}
               aria-current={n === currentPage ? 'page' : undefined}
             >
@@ -98,7 +96,6 @@ export default function Customers() {
           ))}
 
           <button
-            className="btn-ghost"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
           >

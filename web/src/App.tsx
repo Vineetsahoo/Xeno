@@ -22,7 +22,7 @@ export default function App() {
             <span className="nav-index">03</span> Campaigns
           </NavLink>
         </nav>
-        <p className="sidebar__footer">Data → Audience → Outreach</p>
+        <p className="sidebar__footer">Data — Audience — Outreach</p>
       </aside>
       <main className="main">
         <Routes>
