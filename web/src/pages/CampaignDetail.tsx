@@ -19,7 +19,6 @@ export default function CampaignDetail() {
     };
     load();
 
-    // Poll for updates as the channel service's async callbacks come in.
     const interval = setInterval(load, 3000);
     return () => clearInterval(interval);
   }, [id]);
