@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api';
 
 const PAGE_SIZE = 10;
@@ -26,10 +26,7 @@ export default function Customers() {
 
   const totalPages = Math.max(1, Math.ceil(customers.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const pageCustomers = useMemo(
-    () => customers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
-    [customers, currentPage]
-  );
+  const pageCustomers = customers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
     <div>
