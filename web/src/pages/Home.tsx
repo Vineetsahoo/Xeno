@@ -9,7 +9,7 @@ const GRID_TEXTURE =
 
 export default function Home() {
   return (
-    <main className="bg-white font-sans text-black">
+    <main className="min-h-screen flex-1 bg-white font-sans text-black">
       {/* ───────────────────────── HERO ───────────────────────── */}
       <header className="grid grid-cols-1 border-b-4 border-black lg:grid-cols-12">
         <div className="border-b-4 border-black px-6 py-12 md:px-12 md:py-20 lg:col-span-8 lg:border-b-0 lg:border-r-4 lg:px-16 lg:py-28">

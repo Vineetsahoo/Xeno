@@ -1,4 +1,4 @@
-import { Routes, Route, NavLink } from 'react-router-dom';
+import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Customers from './pages/Customers';
 import Segments from './pages/Segments';
@@ -7,6 +7,20 @@ import NewCampaign from './pages/NewCampaign';
 import CampaignDetail from './pages/CampaignDetail';
 
 export default function App() {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  const routes = (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/customers" element={<Customers />} />
+      <Route path="/segments" element={<Segments />} />
+      <Route path="/campaigns" element={<Campaigns />} />
+      <Route path="/campaigns/new" element={<NewCampaign />} />
+      <Route path="/campaigns/:id" element={<CampaignDetail />} />
+    </Routes>
+  );
+
   return (
     <div className="app">
       <aside className="sidebar">
@@ -28,16 +42,7 @@ export default function App() {
         </nav>
         <p className="sidebar__footer">Data — Audience — Outreach</p>
       </aside>
-      <main className="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/segments" element={<Segments />} />
-          <Route path="/campaigns" element={<Campaigns />} />
-          <Route path="/campaigns/new" element={<NewCampaign />} />
-          <Route path="/campaigns/:id" element={<CampaignDetail />} />
-        </Routes>
-      </main>
+      {isHome ? routes : <main className="main">{routes}</main>}
     </div>
   );
 }
