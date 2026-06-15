@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/vite-env.d.ts","./src/pages/campaigndetail.tsx","./src/pages/campaigns.tsx","./src/pages/customers.tsx","./src/pages/home.tsx","./src/pages/newcampaign.tsx","./src/pages/segments.tsx"],"version":"5.9.3"}
