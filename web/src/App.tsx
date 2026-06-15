@@ -1,4 +1,5 @@
 import { Routes, Route, NavLink } from 'react-router-dom';
+import Home from './pages/Home';
 import Customers from './pages/Customers';
 import Segments from './pages/Segments';
 import Campaigns from './pages/Campaigns';
@@ -13,6 +14,9 @@ export default function App() {
         <p className="sidebar__tagline">Shopper CRM</p>
         <nav>
           <NavLink to="/" end>
+            <span className="nav-index">—</span> Home
+          </NavLink>
+          <NavLink to="/customers">
             <span className="nav-index">01</span> Customers
           </NavLink>
           <NavLink to="/segments">
@@ -26,7 +30,8 @@ export default function App() {
       </aside>
       <main className="main">
         <Routes>
-          <Route path="/" element={<Customers />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/customers" element={<Customers />} />
           <Route path="/segments" element={<Segments />} />
           <Route path="/campaigns" element={<Campaigns />} />
           <Route path="/campaigns/new" element={<NewCampaign />} />
