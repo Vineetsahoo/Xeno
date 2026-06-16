@@ -678,3 +678,22 @@ tbody tr:hover {
     border-bottom: none;
   }
 }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  border-bottom: 2px solid var(--fg);
+  padding-bottom: 4px;
+  transition: color 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.back-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
