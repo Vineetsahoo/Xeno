@@ -1,52 +1,122 @@
 import { Link } from 'react-router-dom';
 
 export default function Home() {
-  return (
-    <div>
-      <header className="hero">
-        <p className="page-header__eyebrow">Wear Theory — Shopper CRM</p>
-        <h1 className="hero__title">
-          Reach the right
-          <br />
-          shoppers,
-          <br />
-          intelligently.
-        </h1>
-        <p className="hero__lead">
-          A focused CRM for a fashion D2C brand — built around two moments where AI actually helps a
-          marketer: deciding who to talk to, and deciding what to say.
-        </p>
-        <Link to="/">
-          <button className="btn-ai">Open customers</button>
-        </Link>
-      </header>
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', {
+    day: '2-digit', month: 'long', year: 'numeric',
+  });
 
-      <section className="composition swiss-grid">
-        <div className="composition__shape composition__shape--square" />
-        <div className="composition__shape composition__shape--circle" />
-        <div className="composition__shape composition__shape--line" />
+  return (
+    <div className="home">
+
+      {/* ── Top bar ── */}
+      <div className="home-topbar">
+        <span>Wear Theory — Shopper CRM</span>
+        <span>{dateStr}</span>
+      </div>
+
+      {/* ── Hero ── */}
+      <section className="home-hero swiss-grid">
+        <div className="home-hero__left">
+          <p className="page-header__eyebrow" style={{ marginBottom: '20px' }}>
+            AI-Native Mini CRM
+          </p>
+          <h1 className="home-hero__title">
+            Reach<br />
+            the right<br />
+            <span className="home-hero__accent">shoppers.</span>
+          </h1>
+        </div>
+
+        <div className="home-hero__right">
+          <div className="home-status">
+            <div className="home-status__bar" />
+            <p className="home-status__label">System</p>
+            <div className="home-status__row">
+              <span>CRM API</span>
+              <span className="home-status__live">● Live</span>
+            </div>
+            <div className="home-status__row">
+              <span>Channel Service</span>
+              <span className="home-status__live">● Live</span>
+            </div>
+            <div className="home-status__row">
+              <span>Database</span>
+              <span className="home-status__live">● Live</span>
+            </div>
+            <div className="home-status__divider" />
+            <p className="home-status__desc">
+              Two AI-powered moments — who to reach, and what to say. Everything else is precision CRM.
+            </p>
+            <Link to="/customers">
+              <button className="btn-ai" style={{ width: '100%', marginTop: '20px' }}>
+                Enter the CRM →
+              </button>
+            </Link>
+          </div>
+        </div>
       </section>
 
+      {/* ── Metrics strip ── */}
+      <section className="home-metrics">
+        <div className="home-metric">
+          <strong>60+</strong>
+          <span>Shoppers seeded</span>
+        </div>
+        <div className="home-metric">
+          <strong>4</strong>
+          <span>Channels supported</span>
+        </div>
+        <div className="home-metric">
+          <strong>2</strong>
+          <span>AI-powered actions</span>
+        </div>
+        <div className="home-metric">
+          <strong>∞</strong>
+          <span>Segments possible</span>
+        </div>
+      </section>
+
+      {/* ── Workflow cards ── */}
       <section>
         <p className="section-label">The workflow</p>
         <div className="home-grid">
-          <Link to="/" className="home-card">
-            <span className="home-card__index">01</span>
+          <Link to="/customers" className="home-card">
+            <div className="home-card__top">
+              <span className="home-card__index">01</span>
+              <span className="home-card__arrow">↗</span>
+            </div>
             <h2>Customers</h2>
-            <p>Every shopper, with lifetime spend and order activity computed live from order data.</p>
+            <p>Every shopper in the base. Lifetime spend, order count, and recency computed live from order data.</p>
+            <div className="home-card__tag">Data layer</div>
           </Link>
           <Link to="/segments" className="home-card">
-            <span className="home-card__index">02</span>
+            <div className="home-card__top">
+              <span className="home-card__index">02</span>
+              <span className="home-card__arrow">↗</span>
+            </div>
             <h2>Segments</h2>
-            <p>Describe an audience in plain English, or build a filter by hand — AI translates intent into a query.</p>
+            <p>Type an audience description in plain English. AI converts it to a structured filter and previews it instantly.</p>
+            <div className="home-card__tag">AI-powered</div>
           </Link>
           <Link to="/campaigns" className="home-card">
-            <span className="home-card__index">03</span>
+            <div className="home-card__top">
+              <span className="home-card__index">03</span>
+              <span className="home-card__arrow">↗</span>
+            </div>
             <h2>Campaigns</h2>
-            <p>Draft a message with AI, send to a segment, and watch delivery and engagement update live.</p>
+            <p>Draft copy with AI, pick a channel, send. Delivery and engagement stats update live as callbacks arrive.</p>
+            <div className="home-card__tag">AI-powered</div>
           </Link>
         </div>
       </section>
+
+      {/* ── Bottom masthead strip ── */}
+      <footer className="home-footer">
+        <span>Wear Theory CRM — Built for Xeno Take-Home</span>
+        <span>Stack: React · TypeScript · Node · Supabase · Groq</span>
+      </footer>
+
     </div>
   );
 }
