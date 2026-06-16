@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api, SegmentCondition } from '../api';
 
 const FIELDS = [
@@ -92,6 +93,9 @@ export default function Segments() {
 
   return (
     <div>
+      <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 900, fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '32px', borderBottom: '2px solid var(--fg)', paddingBottom: '4px' }}>
+        ← Back to Home
+      </Link>
       <header className="page-header">
         <p className="page-header__eyebrow">02 — Audience</p>
         <h1>Segments</h1>
