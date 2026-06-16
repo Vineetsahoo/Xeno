@@ -93,7 +93,7 @@ export default function Segments() {
 
   return (
     <div>
-      <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 900, fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '32px', borderBottom: '2px solid var(--fg)', paddingBottom: '4px' }}>
+      <Link to="/" className="back-link">
         ← Back to Home
       </Link>
       <header className="page-header">
