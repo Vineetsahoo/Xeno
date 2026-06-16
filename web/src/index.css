@@ -548,81 +548,178 @@ tbody tr:hover {
 
 /* ───────────────────────── Home page ───────────────────────── */
 
-.hero {
-  padding-bottom: 48px;
-  margin-bottom: 48px;
-  border-bottom: 4px solid var(--fg);
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
-.hero__title {
-  font-weight: 900;
-  font-size: 4.2rem;
-  letter-spacing: -0.03em;
+/* Top bar */
+.home-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 10px;
+  margin-bottom: 0;
+  border-bottom: 2px solid var(--fg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  line-height: 1.02;
-  margin: 16px 0 24px;
+  color: #666;
 }
 
-.hero__lead {
-  max-width: 540px;
-  font-weight: 500;
-  font-size: 1.05rem;
-  margin: 0 0 28px;
+/* Hero */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 0;
+  border-bottom: 4px solid var(--fg);
+  min-height: 380px;
+  margin-bottom: 0;
 }
 
-/* Geometric composition strip */
-
-.composition {
-  position: relative;
-  height: 160px;
-  border: var(--border);
-  margin-bottom: 48px;
-  overflow: hidden;
+.home-hero__left {
+  padding: 48px 48px 48px 0;
+  border-right: 4px solid var(--fg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.composition__shape {
-  position: absolute;
+.home-hero__title {
+  font-weight: 900;
+  font-size: 5.5rem;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin: 0;
 }
 
-.composition__shape--square {
-  width: 100px;
-  height: 100px;
-  background: var(--fg);
-  top: 30px;
-  left: 40px;
+.home-hero__accent {
+  color: var(--accent);
+  display: block;
 }
 
-.composition__shape--circle {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  border: 4px solid var(--accent);
-  top: 24px;
-  right: 120px;
+/* Status panel */
+.home-hero__right {
+  padding: 32px 28px;
+  background: var(--muted);
 }
 
-.composition__shape--line {
-  width: 2px;
+.home-status {
   height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-status__bar {
+  width: 40px;
+  height: 4px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.home-status__label {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  color: #666;
+}
+
+.home-status__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line, #ddd);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.home-status__live {
+  color: #1a8a1a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.home-status__divider {
+  margin: 20px 0;
+  border: none;
+  border-top: 2px solid var(--fg);
+}
+
+.home-status__desc {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Metrics strip */
+.home-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 4px solid var(--fg);
+  margin-bottom: 48px;
+}
+
+.home-metric {
+  padding: 28px 20px;
+  border-right: 2px solid var(--fg);
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.home-metric:last-child {
+  border-right: none;
+}
+
+.home-metric:hover {
   background: var(--fg);
-  right: 60px;
-  top: 0;
+  color: var(--bg);
+}
+
+.home-metric strong {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.home-metric span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.home-metric:hover span {
+  opacity: 0.7;
 }
 
 /* Workflow cards */
-
 .home-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
   border: var(--border);
+  margin-bottom: 48px;
 }
 
 .home-card {
   display: block;
-  padding: 32px 28px;
+  padding: 32px 28px 28px;
   border-right: 2px solid var(--fg);
   transition: background 0.12s ease-out, color 0.12s ease-out;
+  position: relative;
 }
 
 .home-card:last-child {
@@ -630,39 +727,107 @@ tbody tr:hover {
 }
 
 .home-card:hover {
-  background: var(--accent);
+  background: var(--fg);
   color: var(--bg);
 }
 
+.home-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
 .home-card__index {
-  display: block;
   font-weight: 900;
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
-  margin-bottom: 24px;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.home-card__arrow {
+  font-size: 1.3rem;
+  font-weight: 400;
+  transition: transform 0.12s ease-out, color 0.12s ease-out;
+}
+
+.home-card:hover .home-card__arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent);
 }
 
 .home-card h2 {
   font-weight: 900;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin: 0 0 12px;
 }
 
 .home-card p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  margin: 0;
+  margin: 0 0 24px;
+  line-height: 1.5;
 }
 
+.home-card__tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  opacity: 0.6;
+}
+
+/* Footer masthead */
+.home-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 4px solid var(--fg);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* Responsive */
 @media (max-width: 760px) {
-  .hero__title {
-    font-size: 2.6rem;
+  .home-hero {
+    grid-template-columns: 1fr;
   }
 
-  .composition {
-    height: 120px;
+  .home-hero__left {
+    padding: 36px 0 32px;
+    border-right: none;
+    border-bottom: 4px solid var(--fg);
+  }
+
+  .home-hero__title {
+    font-size: 3.2rem;
+  }
+
+  .home-hero__right {
+    padding: 24px 20px;
+  }
+
+  .home-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-metric:nth-child(2) {
+    border-right: none;
+  }
+
+  .home-metric:nth-child(1),
+  .home-metric:nth-child(2) {
+    border-bottom: 2px solid var(--fg);
   }
 
   .home-grid {
@@ -676,6 +841,24 @@ tbody tr:hover {
 
   .home-card:last-child {
     border-bottom: none;
+  }
+
+  .home-footer {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .home-topbar {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
 
