@@ -11,6 +11,9 @@ export default function Campaigns() {
 
   return (
     <div>
+      <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 900, fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '32px', borderBottom: '2px solid var(--fg)', paddingBottom: '4px' }}>
+        ← Back to Home
+      </Link>
       <header className="page-header">
         <p className="page-header__eyebrow">03 — Outreach</p>
         <div className="row" style={{ justifyContent: 'space-between', margin: 0 }}>
