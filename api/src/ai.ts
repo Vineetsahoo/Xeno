@@ -81,3 +81,58 @@ export async function generateCampaignCopy(goal: string, channel: string): Promi
 
   return (res.choices[0]?.message?.content ?? '').trim();
 }
+
+export interface CampaignWave {
+  wave: number;
+  label: string;
+  segment: string;
+  segmentRules: import('./types.js').SegmentRules;
+  channel: string;
+  message: string;
+  rationale: string;
+}
+
+const PLANNER_SYSTEM_PROMPT = `You are a campaign strategist for "Wear Theory", a fashion D2C brand.
+
+Given a collection name and vibe, you plan a 3-wave outreach sequence for a collection drop.
+Each wave targets a different audience segment, in order from most loyal to broadest.
+
+Return ONLY valid JSON, nothing else, matching this exact shape:
+{
+  "collectionSummary": "one sentence about this collection's identity",
+  "waves": [
+    {
+      "wave": 1,
+      "label": "short wave name e.g. Loyalists First",
+      "segment": "plain English description of the audience",
+      "segmentRules": { "match": "all"|"any", "conditions": [ { "field": "total_spend"|"total_orders"|"days_since_last_order"|"city", "op": "gt"|"gte"|"lt"|"lte"|"eq"|"neq"|"contains", "value": number|string } ] },
+      "channel": "whatsapp"|"sms"|"email"|"rcs",
+      "message": "the actual message copy, under 300 chars, with {{name}} placeholder",
+      "rationale": "one sentence explaining why this wave targets this audience"
+    }
+  ]
+}
+
+Wave 1: loyalists (high spend, frequent buyers) — most personal channel (whatsapp).
+Wave 2: lapsed high-value customers — re-engagement tone (rcs or email).
+Wave 3: broader base — wider channel (sms).
+
+Keep messages on-brand: understated, confident, fashion-forward. Never pushy.`;
+
+export async function planCollectionDrop(
+  collectionName: string,
+  vibe: string
+): Promise<{ collectionSummary: string; waves: CampaignWave[] }> {
+  const res = await groq.chat.completions.create({
+    model: MODEL,
+    max_tokens: 1200,
+    response_format: { type: 'json_object' },
+    messages: [
+      { role: 'system', content: PLANNER_SYSTEM_PROMPT },
+      { role: 'user', content: `Collection name: ${collectionName}\nVibe: ${vibe}` },
+    ],
+  });
+
+  const text = res.choices[0]?.message?.content ?? '{}';
+  return JSON.parse(text);
+}
