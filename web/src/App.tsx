@@ -5,6 +5,7 @@ import Segments from './pages/Segments';
 import Campaigns from './pages/Campaigns';
 import NewCampaign from './pages/NewCampaign';
 import CampaignDetail from './pages/CampaignDetail';
+import CollectionDrop from './pages/CollectionDrop';
 
 export default function App() {
   return (
@@ -25,8 +26,11 @@ export default function App() {
           <NavLink to="/campaigns">
             <span className="nav-index">03</span> Campaigns
           </NavLink>
+          <NavLink to="/drop">
+            <span className="nav-index">04</span> Drop Planner
+          </NavLink>
         </nav>
-        <p className="sidebar__footer">Data — Audience — Outreach</p>
+        <p className="sidebar__footer">Data — Audience — Drop</p>
       </aside>
       <main className="main">
         <Routes>
@@ -36,6 +40,7 @@ export default function App() {
           <Route path="/campaigns" element={<Campaigns />} />
           <Route path="/campaigns/new" element={<NewCampaign />} />
           <Route path="/campaigns/:id" element={<CampaignDetail />} />
+          <Route path="/drop" element={<CollectionDrop />} />
         </Routes>
       </main>
     </div>
