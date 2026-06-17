@@ -856,6 +856,169 @@ tbody tr:hover {
   }
 }
 
+/* ───────────────────────── Drop Planner ───────────────────────── */
+
+.vibe-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vibe-grid button {
+  padding: 8px 16px;
+  font-size: 0.75rem;
+}
+
+.drop-summary__text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 640px;
+}
+
+.drop-waves {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: var(--border);
+  margin-bottom: 32px;
+}
+
+.drop-wave {
+  border-bottom: 2px solid var(--fg);
+  padding: 28px 32px;
+}
+
+.drop-wave:last-child {
+  border-bottom: none;
+}
+
+.drop-wave__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.drop-wave__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.drop-wave__number {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.drop-wave__label {
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.drop-wave__stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.drop-wave__count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.drop-wave__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--muted);
+}
+
+.drop-wave__field-label {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 6px;
+}
+
+.drop-wave__field-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.drop-wave__message {
+  background: var(--muted);
+  padding: 16px 20px;
+}
+
+.drop-wave__message-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+.drop-launch {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.drop-launch .hint {
+  margin: 0;
+  max-width: 480px;
+}
+
+.drop-launched {
+  border: 2px solid var(--fg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.drop-launched__text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .drop-wave__body {
+    grid-template-columns: 1fr;
+  }
+
+  .drop-wave__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .drop-launched {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
