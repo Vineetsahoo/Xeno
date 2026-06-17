@@ -1,0 +1,171 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { api, DropPlan, DropWave } from '../api';
+
+const VIBES = ['Minimal', 'Bold', 'Seasonal', 'Luxe', 'Street', 'Resort'];
+
+const CHANNEL_LABEL: Record<string, string> = {
+  whatsapp: 'WhatsApp',
+  sms: 'SMS',
+  email: 'Email',
+  rcs: 'RCS',
+};
+
+export default function CollectionDrop() {
+  const [collectionName, setCollectionName] = useState('');
+  const [vibe, setVibe] = useState('Minimal');
+  const [plan, setPlan] = useState<DropPlan | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [launching, setLaunching] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [launched, setLaunched] = useState(false);
+  const navigate = useNavigate();
+
+  const generate = async () => {
+    if (!collectionName.trim()) return setError('Give the collection a name first.');
+    setError(null);
+    setBusy(true);
+    setPlan(null);
+    setLaunched(false);
+    try {
+      const result = await api.planDrop(collectionName, vibe);
+      setPlan(result);
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const launch = async () => {
+    if (!plan) return;
+    setLaunching(true);
+    setError(null);
+    try {
+      await api.launchDrop(collectionName, plan.waves);
+      setLaunched(true);
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setLaunching(false);
+    }
+  };
+
+  return (
+    <div>
+      <Link to="/" className="back-link">← Back to Home</Link>
+
+      <header className="page-header">
+        <p className="page-header__eyebrow">04 — Collection Drop</p>
+        <h1>Drop Planner</h1>
+        <p>
+          Name your collection, pick a vibe — AI plans a 3-wave outreach sequence across your
+          segments and channels, with copy drafted for each wave.
+        </p>
+      </header>
+
+      {/* Input */}
+      <section className="card">
+        <p className="section-label">Collection details</p>
+        <div className="row">
+          <label>Name</label>
+          <input
+            value={collectionName}
+            onChange={(e) => setCollectionName(e.target.value)}
+            placeholder="e.g. Winter Noir, Monsoon Edit, Summer Luxe..."
+          />
+        </div>
+        <div className="row">
+          <label>Vibe</label>
+          <div className="vibe-grid">
+            {VIBES.map((v) => (
+              <button
+                key={v}
+                className={vibe === v ? '' : 'btn-ghost'}
+                onClick={() => setVibe(v)}
+                type="button"
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div style={{ marginTop: '20px' }}>
+          <button className="btn-ai" onClick={generate} disabled={busy}>
+            {busy ? 'Planning...' : 'Plan this drop with AI'}
+          </button>
+        </div>
+      </section>
+
+      {error && <p className="error">{error}</p>}
+
+      {/* Plan output */}
+      {plan && (
+        <>
+          <section className="card drop-summary">
+            <p className="section-label">Collection brief</p>
+            <p className="drop-summary__text">{plan.collectionSummary}</p>
+          </section>
+
+          <section>
+            <p className="section-label">3-wave outreach plan</p>
+
+            <div className="drop-waves">
+              {plan.waves.map((wave: DropWave) => (
+                <div key={wave.wave} className="drop-wave">
+                  <div className="drop-wave__header">
+                    <div className="drop-wave__meta">
+                      <span className="drop-wave__number">Wave {wave.wave}</span>
+                      <span className="drop-wave__label">{wave.label}</span>
+                    </div>
+                    <div className="drop-wave__stats">
+                      <span className="tag tag-channel">{CHANNEL_LABEL[wave.channel] ?? wave.channel}</span>
+                      <span className="drop-wave__count">{wave.audienceCount} shoppers</span>
+                    </div>
+                  </div>
+
+                  <div className="drop-wave__body">
+                    <div className="drop-wave__col">
+                      <p className="drop-wave__field-label">Audience</p>
+                      <p className="drop-wave__field-value">{wave.segment}</p>
+                    </div>
+                    <div className="drop-wave__col">
+                      <p className="drop-wave__field-label">Rationale</p>
+                      <p className="drop-wave__field-value">{wave.rationale}</p>
+                    </div>
+                  </div>
+
+                  <div className="drop-wave__message">
+                    <p className="drop-wave__field-label">Message</p>
+                    <p className="drop-wave__message-text">{wave.message}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {!launched ? (
+            <div className="drop-launch">
+              <p className="hint">
+                Launching creates 3 segments and 3 campaigns — one per wave. You can review
+                each campaign in the Campaigns page before sending.
+              </p>
+              <button className="btn-ai" onClick={launch} disabled={launching}>
+                {launching ? 'Creating campaigns...' : `Launch all 3 waves →`}
+              </button>
+            </div>
+          ) : (
+            <div className="drop-launched">
+              <p className="drop-launched__text">
+                ✓ All 3 campaigns created for <strong>{collectionName}</strong>.
+              </p>
+              <Link to="/campaigns">
+                <button>View campaigns →</button>
+              </Link>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
