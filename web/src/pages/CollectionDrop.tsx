@@ -1,14 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { api, DropPlan, DropWave } from '../api';
 
 const VIBES = ['Minimal', 'Bold', 'Seasonal', 'Luxe', 'Street', 'Resort'];
 
 const CHANNEL_LABEL: Record<string, string> = {
-  whatsapp: 'WhatsApp',
-  sms: 'SMS',
-  email: 'Email',
-  rcs: 'RCS',
+  whatsapp: 'WhatsApp', sms: 'SMS', email: 'Email', rcs: 'RCS',
 };
 
 export default function CollectionDrop() {
@@ -19,36 +16,21 @@ export default function CollectionDrop() {
   const [launching, setLaunching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [launched, setLaunched] = useState(false);
-  const navigate = useNavigate();
 
   const generate = async () => {
     if (!collectionName.trim()) return setError('Give the collection a name first.');
-    setError(null);
-    setBusy(true);
-    setPlan(null);
-    setLaunched(false);
-    try {
-      const result = await api.planDrop(collectionName, vibe);
-      setPlan(result);
-    } catch (e: any) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
+    setError(null); setBusy(true); setPlan(null); setLaunched(false);
+    try { setPlan(await api.planDrop(collectionName, vibe)); }
+    catch (e: any) { setError(e.message); }
+    finally { setBusy(false); }
   };
 
   const launch = async () => {
     if (!plan) return;
-    setLaunching(true);
-    setError(null);
-    try {
-      await api.launchDrop(collectionName, plan.waves);
-      setLaunched(true);
-    } catch (e: any) {
-      setError(e.message);
-    } finally {
-      setLaunching(false);
-    }
+    setLaunching(true); setError(null);
+    try { await api.launchDrop(collectionName, plan.waves); setLaunched(true); }
+    catch (e: any) { setError(e.message); }
+    finally { setLaunching(false); }
   };
 
   return (
@@ -58,13 +40,9 @@ export default function CollectionDrop() {
       <header className="page-header">
         <p className="page-header__eyebrow">04 — Collection Drop</p>
         <h1>Drop Planner</h1>
-        <p>
-          Name your collection, pick a vibe — AI plans a 3-wave outreach sequence across your
-          segments and channels, with copy drafted for each wave.
-        </p>
+        <p>Name your collection, pick a vibe — AI plans a 3-wave outreach sequence with copy drafted for each wave.</p>
       </header>
 
-      {/* Input */}
       <section className="card">
         <p className="section-label">Collection details</p>
         <div className="row">
@@ -75,8 +53,8 @@ export default function CollectionDrop() {
             placeholder="e.g. Winter Noir, Monsoon Edit, Summer Luxe..."
           />
         </div>
-        <div className="row">
-          <label>Vibe</label>
+        <div className="row" style={{ alignItems: 'flex-start' }}>
+          <label style={{ paddingTop: '10px' }}>Vibe</label>
           <div className="vibe-grid">
             {VIBES.map((v) => (
               <button
@@ -90,26 +68,37 @@ export default function CollectionDrop() {
             ))}
           </div>
         </div>
-        <div style={{ marginTop: '20px' }}>
+        <div style={{ marginTop: '24px', borderTop: '2px solid var(--fg)', paddingTop: '24px' }}>
           <button className="btn-ai" onClick={generate} disabled={busy}>
-            {busy ? 'Planning...' : 'Plan this drop with AI'}
+            {busy ? 'AI is planning...' : 'Plan this drop with AI →'}
           </button>
         </div>
       </section>
 
       {error && <p className="error">{error}</p>}
 
-      {/* Plan output */}
       {plan && (
         <>
+          {/* Collection summary */}
           <section className="card drop-summary">
             <p className="section-label">Collection brief</p>
-            <p className="drop-summary__text">{plan.collectionSummary}</p>
+            <p className="drop-summary__text">"{plan.collectionSummary}"</p>
           </section>
 
+          {/* Wave timeline */}
+          <div className="wave-timeline">
+            {plan.waves.map((wave: DropWave, i: number) => (
+              <div key={wave.wave} className="wave-timeline__step">
+                <div className="wave-timeline__dot" />
+                {i < plan.waves.length - 1 && <div className="wave-timeline__line" />}
+                <span className="wave-timeline__label">Wave {wave.wave}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Wave cards */}
           <section>
             <p className="section-label">3-wave outreach plan</p>
-
             <div className="drop-waves">
               {plan.waves.map((wave: DropWave) => (
                 <div key={wave.wave} className="drop-wave">
@@ -136,7 +125,7 @@ export default function CollectionDrop() {
                   </div>
 
                   <div className="drop-wave__message">
-                    <p className="drop-wave__field-label">Message</p>
+                    <p className="drop-wave__field-label">Draft message</p>
                     <p className="drop-wave__message-text">{wave.message}</p>
                   </div>
                 </div>
@@ -146,22 +135,15 @@ export default function CollectionDrop() {
 
           {!launched ? (
             <div className="drop-launch">
-              <p className="hint">
-                Launching creates 3 segments and 3 campaigns — one per wave. You can review
-                each campaign in the Campaigns page before sending.
-              </p>
+              <p className="hint">Launching creates 3 segments and 3 campaigns. Review and send each from the Campaigns page.</p>
               <button className="btn-ai" onClick={launch} disabled={launching}>
-                {launching ? 'Creating campaigns...' : `Launch all 3 waves →`}
+                {launching ? 'Creating campaigns...' : 'Launch all 3 waves →'}
               </button>
             </div>
           ) : (
             <div className="drop-launched">
-              <p className="drop-launched__text">
-                ✓ All 3 campaigns created for <strong>{collectionName}</strong>.
-              </p>
-              <Link to="/campaigns">
-                <button>View campaigns →</button>
-              </Link>
+              <p className="drop-launched__text">✓ All 3 campaigns created for <strong>{collectionName}</strong>.</p>
+              <Link to="/campaigns"><button>View campaigns →</button></Link>
             </div>
           )}
         </>
