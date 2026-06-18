@@ -38,6 +38,7 @@ export default function CollectionDrop() {
       <Link to="/" className="back-link">← Back to Home</Link>
 
       <header className="page-header">
+        <span className="page-header__bg-num">04</span>
         <p className="page-header__eyebrow">04 — Collection Drop</p>
         <h1>Drop Planner</h1>
         <p>Name your collection, pick a vibe — AI plans a 3-wave outreach sequence with copy drafted for each wave.</p>
