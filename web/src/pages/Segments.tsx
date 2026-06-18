@@ -87,6 +87,7 @@ export default function Segments() {
       <Link to="/" className="back-link">← Back to Home</Link>
 
       <header className="page-header">
+        <span className="page-header__bg-num">02</span>
         <p className="page-header__eyebrow">02 — Audience</p>
         <h1>Segments</h1>
         <p>Describe the shoppers you want to reach in plain English, or build a filter by hand.</p>
