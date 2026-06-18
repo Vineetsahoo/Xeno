@@ -59,6 +59,7 @@ export default function Customers() {
       <Link to="/" className="back-link">← Back to Home</Link>
 
       <header className="page-header">
+        <span className="page-header__bg-num">01</span>
         <p className="page-header__eyebrow">01 — Data</p>
         <h1>Customers</h1>
         <p>Every shopper in the base, with lifetime spend and order activity pulled live from orders.</p>
