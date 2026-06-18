@@ -34,13 +34,14 @@ export default function Campaigns() {
       <Link to="/" className="back-link">← Back to Home</Link>
 
       <header className="page-header">
-        <p className="page-header__eyebrow">03 — Outreach</p>
-        <div className="row" style={{ justifyContent: 'space-between', margin: 0 }}>
+        <span className="page-header__bg-num">03</span>
+        <div className="row" style={{ justifyContent: 'space-between', margin: 0, position: 'relative', zIndex: 1 }}>
           <h1>Campaigns</h1>
           <Link to="/campaigns/new">
             <button className="btn-ai">+ New campaign</button>
           </Link>
         </div>
+        <p className="page-header__eyebrow" style={{ marginBottom: 0, marginTop: '10px' }}>03 — Outreach</p>
         <p>Send a segment a message, then watch delivery and engagement roll in live.</p>
       </header>
 
