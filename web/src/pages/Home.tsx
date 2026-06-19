@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Ticker from '../components/ticker';
+import Ticker from '../components/Ticker';
 
 export default function Home() {
   const now = new Date();
