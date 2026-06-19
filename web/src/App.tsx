@@ -7,6 +7,7 @@ import NewCampaign from './pages/NewCampaign';
 import CampaignDetail from './pages/CampaignDetail';
 import CollectionDrop from './pages/CollectionDrop';
 import CommandPalette from './components/CommandPalette';
+import ThemeToggle from './components/ThemeToggle';
 
 export default function App() {
   return (
@@ -36,7 +37,7 @@ export default function App() {
           </NavLink>
         </nav>
         <div className="sidebar__footer">
-          <div>Data — Audience — Drop</div>
+          <ThemeToggle />
           <button
             className="cmd-trigger"
             onClick={() =>
@@ -47,18 +48,19 @@ export default function App() {
           >
             ⌘K Quick nav
           </button>
+          <div style={{ marginTop: '12px' }}>Data — Audience — Drop</div>
         </div>
       </aside>
 
       <main className="main">
         <Routes>
-          <Route path="/"              element={<Home />} />
-          <Route path="/customers"     element={<Customers />} />
-          <Route path="/segments"      element={<Segments />} />
-          <Route path="/campaigns"     element={<Campaigns />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/customers" element={<Customers />} />
+          <Route path="/segments" element={<Segments />} />
+          <Route path="/campaigns" element={<Campaigns />} />
           <Route path="/campaigns/new" element={<NewCampaign />} />
           <Route path="/campaigns/:id" element={<CampaignDetail />} />
-          <Route path="/drop"          element={<CollectionDrop />} />
+          <Route path="/drop" element={<CollectionDrop />} />
         </Routes>
       </main>
     </div>
