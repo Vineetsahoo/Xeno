@@ -1173,3 +1173,352 @@ tbody tr:hover { background: var(--bg3); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  to   { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.6); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes countBar {
+  from { width: 0; }
+}
+
+@keyframes borderDraw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes waveIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Entrance helpers ── */
+
+.anim-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.anim-fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+.anim-slide-right {
+  animation: slideRight 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* Stagger delays — apply to children */
+.stagger > *:nth-child(1)  { animation-delay: 0.05s; }
+.stagger > *:nth-child(2)  { animation-delay: 0.10s; }
+.stagger > *:nth-child(3)  { animation-delay: 0.15s; }
+.stagger > *:nth-child(4)  { animation-delay: 0.20s; }
+.stagger > *:nth-child(5)  { animation-delay: 0.25s; }
+.stagger > *:nth-child(6)  { animation-delay: 0.30s; }
+.stagger > *:nth-child(7)  { animation-delay: 0.35s; }
+.stagger > *:nth-child(8)  { animation-delay: 0.40s; }
+.stagger > *:nth-child(9)  { animation-delay: 0.45s; }
+.stagger > *:nth-child(10) { animation-delay: 0.50s; }
+
+/* ── Live pulse dot ── */
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 1.4s ease-in-out infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.live-dot--amber { background: var(--amber); }
+.live-dot--red   { background: var(--red); }
+
+/* ── Shimmer loading skeleton ── */
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg2) 25%,
+    var(--bg3) 50%,
+    var(--bg2) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 3px;
+}
+
+/* ── Animated city bars ── */
+
+.city-row__bar {
+  animation: countBar 0.8s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.city-row:nth-child(1) .city-row__bar { animation-delay: 0.1s; }
+.city-row:nth-child(2) .city-row__bar { animation-delay: 0.2s; }
+.city-row:nth-child(3) .city-row__bar { animation-delay: 0.3s; }
+
+/* ── Page header entrance ── */
+
+.page-header {
+  animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ── Stat grid entrance ── */
+
+.stat-grid .stat {
+  animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.stat-grid .stat:nth-child(1) { animation-delay: 0.08s; }
+.stat-grid .stat:nth-child(2) { animation-delay: 0.14s; }
+.stat-grid .stat:nth-child(3) { animation-delay: 0.20s; }
+.stat-grid .stat:nth-child(4) { animation-delay: 0.26s; }
+.stat-grid .stat:nth-child(5) { animation-delay: 0.32s; }
+.stat-grid .stat:nth-child(6) { animation-delay: 0.38s; }
+
+/* ── Card entrance ── */
+
+.card {
+  animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ── Campaign cards stagger ── */
+
+.campaign-cards .campaign-card {
+  animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.campaign-cards .campaign-card:nth-child(1)  { animation-delay: 0.06s; }
+.campaign-cards .campaign-card:nth-child(2)  { animation-delay: 0.12s; }
+.campaign-cards .campaign-card:nth-child(3)  { animation-delay: 0.18s; }
+.campaign-cards .campaign-card:nth-child(4)  { animation-delay: 0.24s; }
+.campaign-cards .campaign-card:nth-child(5)  { animation-delay: 0.30s; }
+
+/* ── Table row stagger ── */
+
+tbody tr {
+  animation: fadeIn 0.3s ease both;
+}
+
+tbody tr:nth-child(1)  { animation-delay: 0.04s; }
+tbody tr:nth-child(2)  { animation-delay: 0.07s; }
+tbody tr:nth-child(3)  { animation-delay: 0.10s; }
+tbody tr:nth-child(4)  { animation-delay: 0.13s; }
+tbody tr:nth-child(5)  { animation-delay: 0.16s; }
+tbody tr:nth-child(6)  { animation-delay: 0.19s; }
+tbody tr:nth-child(7)  { animation-delay: 0.22s; }
+tbody tr:nth-child(8)  { animation-delay: 0.25s; }
+tbody tr:nth-child(9)  { animation-delay: 0.28s; }
+tbody tr:nth-child(10) { animation-delay: 0.31s; }
+
+/* ── Segment cards stagger ── */
+
+.segment-cards .segment-card {
+  animation: slideRight 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.segment-cards .segment-card:nth-child(1) { animation-delay: 0.06s; }
+.segment-cards .segment-card:nth-child(2) { animation-delay: 0.12s; }
+.segment-cards .segment-card:nth-child(3) { animation-delay: 0.18s; }
+.segment-cards .segment-card:nth-child(4) { animation-delay: 0.24s; }
+.segment-cards .segment-card:nth-child(5) { animation-delay: 0.30s; }
+
+/* ── Prompt chips bounce in ── */
+
+.prompt-chip {
+  animation: fadeUp 0.35s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.prompt-suggestions .prompt-chip:nth-child(1) { animation-delay: 0.05s; }
+.prompt-suggestions .prompt-chip:nth-child(2) { animation-delay: 0.10s; }
+.prompt-suggestions .prompt-chip:nth-child(3) { animation-delay: 0.15s; }
+.prompt-suggestions .prompt-chip:nth-child(4) { animation-delay: 0.20s; }
+
+/* ── Drop wave stagger ── */
+
+.drop-waves .drop-wave {
+  animation: waveIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.drop-waves .drop-wave:nth-child(1) { animation-delay: 0.10s; }
+.drop-waves .drop-wave:nth-child(2) { animation-delay: 0.22s; }
+.drop-waves .drop-wave:nth-child(3) { animation-delay: 0.34s; }
+
+/* ── Wave timeline dots animate in ── */
+
+.wave-timeline__dot {
+  animation: scaleIn 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.wave-timeline__step:nth-child(1) .wave-timeline__dot { animation-delay: 0.1s; }
+.wave-timeline__step:nth-child(2) .wave-timeline__dot { animation-delay: 0.3s; }
+.wave-timeline__step:nth-child(3) .wave-timeline__dot { animation-delay: 0.5s; }
+
+.wave-timeline__line {
+  animation: borderDraw 0.4s ease both;
+}
+
+.wave-timeline__step:nth-child(1) .wave-timeline__line { animation-delay: 0.2s; }
+.wave-timeline__step:nth-child(2) .wave-timeline__line { animation-delay: 0.4s; }
+
+/* ── Home page ── */
+
+.home-hero__left {
+  animation: fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) 0.05s both;
+}
+
+.home-hero__right {
+  animation: fadeIn 0.5s ease 0.2s both;
+}
+
+.home-metrics .home-metric {
+  animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.home-metrics .home-metric:nth-child(1) { animation-delay: 0.10s; }
+.home-metrics .home-metric:nth-child(2) { animation-delay: 0.16s; }
+.home-metrics .home-metric:nth-child(3) { animation-delay: 0.22s; }
+.home-metrics .home-metric:nth-child(4) { animation-delay: 0.28s; }
+
+.home-grid .home-card {
+  animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.home-grid .home-card:nth-child(1) { animation-delay: 0.18s; }
+.home-grid .home-card:nth-child(2) { animation-delay: 0.26s; }
+.home-grid .home-card:nth-child(3) { animation-delay: 0.34s; }
+
+/* ── Sidebar nav link hover lift ── */
+
+.sidebar nav a {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s cubic-bezier(0.22,1,0.36,1);
+}
+
+.sidebar nav a:hover::after,
+.sidebar nav a.active::after {
+  transform: scaleX(1);
+}
+
+/* ── Button hover microinteraction ── */
+
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.06);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+button:hover::before { opacity: 1; }
+
+/* ── Tag entrance ── */
+
+.tag {
+  animation: fadeIn 0.3s ease both;
+}
+
+/* ── Stats count-up helper class ── */
+
+.count-up {
+  display: inline-block;
+  animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ── Preview result entrance ── */
+
+.preview-result-enter {
+  animation: scaleIn 0.35s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ── Drop summary entrance ── */
+
+.drop-summary {
+  animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) 0.05s both;
+}
+
+/* ── Amber glow on AI buttons ── */
+
+button.btn-ai {
+  box-shadow: 0 0 0 0 rgba(245,166,35,0);
+  transition: all 0.15s, box-shadow 0.3s;
+}
+
+button.btn-ai:hover {
+  box-shadow: 0 0 16px 0 rgba(245,166,35,0.25);
+}
+
+/* ── Thinking animation (busy state) ── */
+
+@keyframes thinking {
+  0%, 60%, 100% { opacity: 0.2; transform: scale(0.8); }
+  30%           { opacity: 1;   transform: scale(1); }
+}
+
+.thinking-dots {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.thinking-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: thinking 1.2s ease-in-out infinite;
+}
+
+.thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
