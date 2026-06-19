@@ -15,15 +15,7 @@ export default function Home() {
         <span>Wear Theory — Shopper CRM</span>
         <span>{dateStr}</span>
       </div>
-
-      <div className="home-topbar">
-        <span>Wear Theory — Shopper CRM</span>
-        <span>{dateStr}</span>
-      </div>
-
       <Ticker />   {/* ← add this line */}
-
-      <section className="home-hero swiss-grid"></section>
       {/* ── Hero ── */}
       <section className="home-hero swiss-grid">
         <div className="home-hero__left">
