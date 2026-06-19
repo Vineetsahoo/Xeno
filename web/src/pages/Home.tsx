@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Ticker from '../components/ticker';
 
 export default function Home() {
   const now = new Date();
@@ -15,6 +16,14 @@ export default function Home() {
         <span>{dateStr}</span>
       </div>
 
+      <div className="home-topbar">
+        <span>Wear Theory — Shopper CRM</span>
+        <span>{dateStr}</span>
+      </div>
+
+      <Ticker />   {/* ← add this line */}
+
+      <section className="home-hero swiss-grid"></section>
       {/* ── Hero ── */}
       <section className="home-hero swiss-grid">
         <div className="home-hero__left">
