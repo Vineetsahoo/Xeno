@@ -6,13 +6,18 @@ import Campaigns from './pages/Campaigns';
 import NewCampaign from './pages/NewCampaign';
 import CampaignDetail from './pages/CampaignDetail';
 import CollectionDrop from './pages/CollectionDrop';
+import CommandPalette from './components/CommandPalette';
 
 export default function App() {
   return (
     <div className="app">
+      <CommandPalette />
+
       <aside className="sidebar">
-        <h1 className="sidebar__mark">Wear Theory</h1>
-        <p className="sidebar__tagline">Shopper CRM</p>
+        <div className="sidebar__mark">
+          Wear Theory
+          <span className="sidebar__tagline">Shopper CRM</span>
+        </div>
         <nav>
           <NavLink to="/" end>
             <span className="nav-index">—</span> Home
@@ -30,17 +35,30 @@ export default function App() {
             <span className="nav-index">04</span> Drop Planner
           </NavLink>
         </nav>
-        <p className="sidebar__footer">Data — Audience — Drop</p>
+        <div className="sidebar__footer">
+          <div>Data — Audience — Drop</div>
+          <button
+            className="cmd-trigger"
+            onClick={() =>
+              window.dispatchEvent(
+                new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })
+              )
+            }
+          >
+            ⌘K Quick nav
+          </button>
+        </div>
       </aside>
+
       <main className="main">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/segments" element={<Segments />} />
-          <Route path="/campaigns" element={<Campaigns />} />
+          <Route path="/"              element={<Home />} />
+          <Route path="/customers"     element={<Customers />} />
+          <Route path="/segments"      element={<Segments />} />
+          <Route path="/campaigns"     element={<Campaigns />} />
           <Route path="/campaigns/new" element={<NewCampaign />} />
           <Route path="/campaigns/:id" element={<CampaignDetail />} />
-          <Route path="/drop" element={<CollectionDrop />} />
+          <Route path="/drop"          element={<CollectionDrop />} />
         </Routes>
       </main>
     </div>
