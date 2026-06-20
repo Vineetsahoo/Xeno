@@ -6,23 +6,21 @@ export default function ThemeToggle() {
   });
 
   useEffect(() => {
-    const link = document.getElementById('theme-stylesheet') as HTMLLinkElement;
-    if (!link) return;
     const theme = isDark ? 'dark' : 'light';
-    link.href = `/theme-${theme}.css`;
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }, [isDark]);
 
   return (
     <div className="theme-toggle-wrap">
-      <span className="theme-toggle-label">{isDark ? 'Dark' : 'Light'}</span>
+      <span className="theme-toggle-label">
+        {isDark ? 'Dark' : 'Light'}
+      </span>
       <label className="switch">
         <input
           type="checkbox"
           checked={!isDark}
           onChange={() => setIsDark((d) => !d)}
-          id="theme-checkbox"
         />
         <span className="slider">
           <div className="star star_1" />
