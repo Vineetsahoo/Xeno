@@ -1,21 +1,18 @@
 import { useEffect, useState } from 'react';
 
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    return (localStorage.getItem('theme') ?? 'dark') === 'dark';
+  });
 
   useEffect(() => {
-    const saved = localStorage.getItem('theme');
-    const dark = saved ? saved === 'dark' : true;
-    setIsDark(dark);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  }, []);
-
-  const toggle = () => {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
-    localStorage.setItem('theme', next ? 'dark' : 'light');
-  };
+    const link = document.getElementById('theme-stylesheet') as HTMLLinkElement;
+    if (!link) return;
+    const theme = isDark ? 'dark' : 'light';
+    link.href = `/theme-${theme}.css`;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [isDark]);
 
   return (
     <div className="theme-toggle-wrap">
@@ -24,7 +21,7 @@ export default function ThemeToggle() {
         <input
           type="checkbox"
           checked={!isDark}
-          onChange={toggle}
+          onChange={() => setIsDark((d) => !d)}
           id="theme-checkbox"
         />
         <span className="slider">
