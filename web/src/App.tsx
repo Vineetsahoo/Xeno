@@ -14,53 +14,63 @@ export default function App() {
     <div className="app">
       <CommandPalette />
 
-      <aside className="sidebar">
-        <div className="sidebar__mark">
-          Wear Theory
-          <span className="sidebar__tagline">Shopper CRM</span>
+      <header className="navbar">
+        <div className="navbar__brand">
+          <span className="navbar__mark">Wear Theory</span>
+          <span className="navbar__tagline">Shopper CRM</span>
         </div>
-        <nav>
-          <NavLink to="/" end>
-            <span className="nav-index">—</span> Home
+
+        <nav className="navbar__nav">
+          <NavLink to="/" end className="navbar__link">
+            <span className="navbar__index">—</span>
+            Home
           </NavLink>
-          <NavLink to="/customers">
-            <span className="nav-index">01</span> Customers
+          <NavLink to="/customers" className="navbar__link">
+            <span className="navbar__index">01</span>
+            Customers
           </NavLink>
-          <NavLink to="/segments">
-            <span className="nav-index">02</span> Segments
+          <NavLink to="/segments" className="navbar__link">
+            <span className="navbar__index">02</span>
+            Segments
           </NavLink>
-          <NavLink to="/campaigns">
-            <span className="nav-index">03</span> Campaigns
+          <NavLink to="/campaigns" className="navbar__link">
+            <span className="navbar__index">03</span>
+            Campaigns
           </NavLink>
-          <NavLink to="/drop">
-            <span className="nav-index">04</span> Drop Planner
+          <NavLink to="/drop" className="navbar__link">
+            <span className="navbar__index">04</span>
+            Drop Planner
           </NavLink>
         </nav>
-        <div className="sidebar__footer">
+
+        <div className="navbar__actions">
           <ThemeToggle />
           <button
-            className="cmd-trigger"
+            className="navbar__cmd"
             onClick={() =>
               window.dispatchEvent(
-                new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })
+                new KeyboardEvent('keydown', {
+                  key: 'k',
+                  metaKey: true,
+                  bubbles: true,
+                })
               )
             }
           >
-            ⌘K Quick nav
+            ⌘K
           </button>
-          <div style={{ marginTop: '12px' }}>Data — Audience — Drop</div>
         </div>
-      </aside>
+      </header>
 
       <main className="main">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/segments" element={<Segments />} />
-          <Route path="/campaigns" element={<Campaigns />} />
+          <Route path="/"              element={<Home />} />
+          <Route path="/customers"     element={<Customers />} />
+          <Route path="/segments"      element={<Segments />} />
+          <Route path="/campaigns"     element={<Campaigns />} />
           <Route path="/campaigns/new" element={<NewCampaign />} />
           <Route path="/campaigns/:id" element={<CampaignDetail />} />
-          <Route path="/drop" element={<CollectionDrop />} />
+          <Route path="/drop"          element={<CollectionDrop />} />
         </Routes>
       </main>
     </div>
