@@ -174,9 +174,12 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   padding: 0;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
   transition: background 0.3s ease;
 }
 
@@ -277,9 +280,11 @@ a { color: inherit; text-decoration: none; }
 
 .main {
   flex: 1;
+  margin-left: 220px;
   padding: 48px 56px 96px;
-  max-width: 1080px;
+  max-width: calc(1080px - 220px);
   min-width: 0;
+  min-height: 100vh;
 }
 
 /* ── Page header ── */
@@ -1881,10 +1886,13 @@ code {
   .app { flex-direction: column; }
 
   .sidebar {
-    width: 100%; height: auto;
-    position: static;
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
     border-right: none;
     border-bottom: 1px solid var(--sidebar-border);
+    z-index: 100;
   }
 
   .sidebar nav { flex-direction: row; flex-wrap: wrap; padding: 8px 0; }
@@ -1892,7 +1900,11 @@ code {
   .sidebar nav a.active { border-bottom-color: var(--amber); border-left: none; }
   .sidebar__footer { display: none; }
 
-  .main { padding: 28px 20px 64px; }
+  .main {
+    margin-left: 0;
+    padding: 28px 20px 64px;
+    max-width: 100%;
+  }
   .page-header h1 { font-size: 2rem; }
   .page-header__bg-num { display: none; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
