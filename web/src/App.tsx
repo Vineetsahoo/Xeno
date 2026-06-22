@@ -9,6 +9,9 @@ import CollectionDrop from './pages/CollectionDrop';
 import CommandPalette from './components/CommandPalette';
 import ThemeToggle from './components/ThemeToggle';
 
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? 'navbar__link active' : 'navbar__link';
+
 export default function App() {
   return (
     <div className="app">
@@ -21,25 +24,20 @@ export default function App() {
         </div>
 
         <nav className="navbar__nav">
-          <NavLink to="/" end className="navbar__link">
-            <span className="navbar__index">—</span>
-            Home
+          <NavLink to="/" end className={navClass}>
+            <span className="navbar__index">—</span>Home
           </NavLink>
-          <NavLink to="/customers" className="navbar__link">
-            <span className="navbar__index">01</span>
-            Customers
+          <NavLink to="/customers" className={navClass}>
+            <span className="navbar__index">01</span>Customers
           </NavLink>
-          <NavLink to="/segments" className="navbar__link">
-            <span className="navbar__index">02</span>
-            Segments
+          <NavLink to="/segments" className={navClass}>
+            <span className="navbar__index">02</span>Segments
           </NavLink>
-          <NavLink to="/campaigns" className="navbar__link">
-            <span className="navbar__index">03</span>
-            Campaigns
+          <NavLink to="/campaigns" className={navClass}>
+            <span className="navbar__index">03</span>Campaigns
           </NavLink>
-          <NavLink to="/drop" className="navbar__link">
-            <span className="navbar__index">04</span>
-            Drop Planner
+          <NavLink to="/drop" className={navClass}>
+            <span className="navbar__index">04</span>Drop Planner
           </NavLink>
         </nav>
 
