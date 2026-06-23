@@ -6,6 +6,8 @@ import Campaigns from './pages/Campaigns';
 import NewCampaign from './pages/NewCampaign';
 import CampaignDetail from './pages/CampaignDetail';
 import CollectionDrop from './pages/CollectionDrop';
+import ShopperAstrology from './pages/ShopperAstrology';
+import SilenceReport from './pages/SilenceReport';
 import CommandPalette from './components/CommandPalette';
 import ThemeToggle from './components/ThemeToggle';
 
@@ -39,6 +41,12 @@ export default function App() {
           <NavLink to="/drop" className={navClass}>
             <span className="navbar__index">04</span>Drop Planner
           </NavLink>
+          <NavLink to="/astrology" className={navClass}>
+            <span className="navbar__index">05</span>Astrology
+          </NavLink>
+          <NavLink to="/silence" className={navClass}>
+            <span className="navbar__index">06</span>Silence
+          </NavLink>
         </nav>
 
         <div className="navbar__actions">
@@ -62,13 +70,15 @@ export default function App() {
 
       <main className="main">
         <Routes>
-          <Route path="/"              element={<Home />} />
-          <Route path="/customers"     element={<Customers />} />
-          <Route path="/segments"      element={<Segments />} />
-          <Route path="/campaigns"     element={<Campaigns />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/customers" element={<Customers />} />
+          <Route path="/segments" element={<Segments />} />
+          <Route path="/campaigns" element={<Campaigns />} />
           <Route path="/campaigns/new" element={<NewCampaign />} />
           <Route path="/campaigns/:id" element={<CampaignDetail />} />
-          <Route path="/drop"          element={<CollectionDrop />} />
+          <Route path="/drop" element={<CollectionDrop />} />
+          <Route path="/astrology" element={<ShopperAstrology />} />
+          <Route path="/silence" element={<SilenceReport />} />
         </Routes>
       </main>
     </div>
