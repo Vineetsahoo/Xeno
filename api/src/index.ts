@@ -7,6 +7,8 @@ import { segmentsRouter } from './routes/segments.js';
 import { campaignsRouter } from './routes/campaigns.js';
 import { receiptsRouter } from './routes/receipts.js';
 import { dropsRouter } from './routes/drops.js';
+import { astrologyRouter } from './routes/astrology.js';
+import { silenceRouter } from './routes/silence.js';
 
 dotenv.config();
 
@@ -22,6 +24,8 @@ app.use('/api/segments', segmentsRouter);
 app.use('/api/campaigns', campaignsRouter);
 app.use('/api/receipts', receiptsRouter);
 app.use('/api/drops', dropsRouter);
+app.use('/api/astrology', astrologyRouter);
+app.use('/api/silence', silenceRouter);
 
 const port = process.env.PORT ?? 4000;
 app.listen(port, () => console.log(`CRM API listening on :${port}`));
