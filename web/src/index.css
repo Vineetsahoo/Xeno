@@ -1448,6 +1448,222 @@ tbody tr:nth-child(10) {
   animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
 
+/* ── Shopper Astrology ── */
+
+.astro-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.astro-filter button {
+  font-size: 0.68rem;
+  padding: 6px 14px;
+}
+
+.astro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border-col);
+  border: var(--border);
+  margin-bottom: 48px;
+}
+
+.astro-card {
+  background: var(--card-bg);
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+  position: relative;
+  transition: background 0.15s;
+  animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.astro-card:hover { background: var(--bg3); }
+
+.astro-card__symbol {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+  width: 32px;
+  text-align: center;
+}
+
+.astro-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.astro-card__archetype {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.astro-card__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 6px;
+}
+
+.astro-card__desc {
+  font-size: 0.82rem;
+  color: var(--fg2);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.astro-card__tip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  background: var(--bg3);
+  border-left: 2px solid var(--amber);
+  font-size: 0.78rem;
+  color: var(--fg2);
+  line-height: 1.5;
+}
+
+.astro-card__tip-label {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+
+.astro-card__regen {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  min-width: unset;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ── Silence Report ── */
+
+.silence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border-col);
+  border: var(--border);
+  margin-bottom: 48px;
+}
+
+.silence-card {
+  background: var(--card-bg);
+  transition: background 0.15s;
+  animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.silence-card--open {
+  background: var(--bg2);
+}
+
+.silence-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  gap: 16px;
+}
+
+.silence-card__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.silence-card__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--fg3);
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.silence-card--open .silence-card__dot {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.silence-card__name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--fg);
+  margin-bottom: 3px;
+}
+
+.silence-card__meta {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--fg3);
+  letter-spacing: 0.04em;
+}
+
+.silence-card__btn {
+  font-size: 0.65rem;
+  padding: 6px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.silence-card__insight {
+  padding: 20px 20px 20px 44px;
+  border-top: var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.silence-insight__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.silence-insight__label {
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+
+.silence-insight__text {
+  font-size: 0.88rem;
+  color: var(--fg2);
+  line-height: 1.5;
+}
+
+.silence-insight__message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.silence-insight__draft {
+  font-size: 0.9rem;
+  color: var(--fg);
+  line-height: 1.6;
+  padding: 12px 16px;
+  background: var(--bg3);
+  border-left: 3px solid var(--amber);
+}
+
 .wave-timeline {
   display: flex;
   align-items: center;
