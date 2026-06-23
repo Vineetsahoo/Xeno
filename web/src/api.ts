@@ -92,4 +92,15 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ collectionName, waves }),
     }),
+
+  getArchetypes: () => request<any[]>("/astrology"),
+  regenerateArchetype: (customerId: string) =>
+    request<any>(`/astrology/${customerId}/regenerate`, { method: "POST" }),
+
+  getSilentCustomers: () => request<any[]>("/silence"),
+  getSilenceInsight: (customerId: string) =>
+    request<{ theory: string; break_through: string; draft_message: string }>(
+      `/silence/${customerId}/insight`,
+      { method: "POST" },
+    ),
 };
