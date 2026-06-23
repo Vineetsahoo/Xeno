@@ -136,3 +136,105 @@ export async function planCollectionDrop(
   const text = res.choices[0]?.message?.content ?? '{}';
   return JSON.parse(text);
 }
+
+// ─── Shopper Astrology ───────────────────────────────────────────────────────
+
+const ASTROLOGY_SYSTEM = `You are a fashion brand analyst who assigns poetic customer archetypes.
+
+Given a list of customers with their purchase history, assign each one a fashion archetype.
+Use archetypes like: "The Considered Buyer", "The Occasion Dresser", "The Loyalist",
+"The Impulse Romantic", "The Minimalist", "The Gift Giver", "The Trend Chaser",
+"The Quiet Regular", "The Big Spender", "The Dormant Dreamer".
+
+Return ONLY valid JSON array, nothing else:
+[
+  {
+    "customer_id": "uuid",
+    "archetype_name": "The Considered Buyer",
+    "symbol": "◈",
+    "description": "Shops twice a year, always evening wear, never discounts.",
+    "messaging_tip": "Reach with editorial copy in October. Never promotional."
+  }
+]
+
+Symbols to use (pick the most fitting per archetype):
+◈ ◆ ○ △ ◇ ✦ ⬡ ⟡ ◉ ▲
+
+Keep description under 12 words. Keep messaging_tip under 15 words.
+Base everything on their actual spend, order count, and recency.`;
+
+export async function generateArchetypes(
+  customers: Array<{
+    customer_id: string;
+    name: string;
+    total_spend: number;
+    total_orders: number;
+    days_since_last_order: number | null;
+    city: string;
+  }>
+): Promise<Array<{
+  customer_id: string;
+  archetype_name: string;
+  symbol: string;
+  description: string;
+  messaging_tip: string;
+}>> {
+  const res = await groq.chat.completions.create({
+    model: MODEL,
+    max_tokens: 4000,
+    response_format: { type: 'json_object' },
+    messages: [
+      { role: 'system', content: ASTROLOGY_SYSTEM },
+      {
+        role: 'user',
+        content: JSON.stringify({ customers }),
+      },
+    ],
+  });
+
+  const text = res.choices[0]?.message?.content ?? '{}';
+  const parsed = JSON.parse(text);
+  return Array.isArray(parsed) ? parsed : parsed.archetypes ?? parsed.customers ?? [];
+}
+
+// ─── Silence Report ──────────────────────────────────────────────────────────
+
+const SILENCE_SYSTEM = `You are a customer insights analyst for a fashion D2C brand called Wear Theory.
+
+Given a silent customer (one who has never engaged with any campaign), analyse their
+order history and write a short theory about why they went quiet and what might
+break through.
+
+Return ONLY valid JSON, nothing else:
+{
+  "theory": "One sentence theory about why they went silent.",
+  "break_through": "One sentence about what kind of message might work.",
+  "draft_message": "A short WhatsApp message under 200 chars with {{name}} placeholder."
+}
+
+Be specific to their actual data. No generic responses.`;
+
+export async function generateSilenceInsight(customer: {
+  name: string;
+  total_spend: number;
+  total_orders: number;
+  days_since_last_order: number | null;
+  city: string;
+}): Promise<{
+  theory: string;
+  break_through: string;
+  draft_message: string;
+}> {
+  const res = await groq.chat.completions.create({
+    model: MODEL,
+    max_tokens: 400,
+    response_format: { type: 'json_object' },
+    messages: [
+      { role: 'system', content: SILENCE_SYSTEM },
+      { role: 'user', content: JSON.stringify(customer) },
+    ],
+  });
+
+  const text = res.choices[0]?.message?.content ?? '{}';
+  return JSON.parse(text);
+}
