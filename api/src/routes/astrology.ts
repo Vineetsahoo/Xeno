@@ -4,68 +4,92 @@ import { generateArchetypes } from '../ai.js';
 
 export const astrologyRouter = Router();
 
-// GET — returns saved archetypes, generates for any missing customers
 astrologyRouter.get('/', async (_req, res) => {
   try {
-    const { data: customers } = await supabase
+    const { data: customers, error: custError } = await supabase
       .from('customer_stats')
       .select('customer_id, name, total_spend, total_orders, days_since_last_order, city');
 
+    if (custError) throw new Error(custError.message);
+
     const { data: existing } = await supabase
       .from('archetypes')
-      .select('*');
+      .select('customer_id');
 
     const existingIds = new Set((existing ?? []).map((a: any) => a.customer_id));
     const missing = (customers ?? []).filter((c: any) => !existingIds.has(c.customer_id));
 
     if (missing.length > 0) {
-      // Batch in groups of 15 to stay within token limits
-      const BATCH = 15;
+      const BATCH = 10;
       for (let i = 0; i < missing.length; i += BATCH) {
         const batch = missing.slice(i, i + BATCH);
-        const generated = await generateArchetypes(batch);
-        if (generated.length > 0) {
-          await supabase.from('archetypes').upsert(
-            generated.map((a) => ({ ...a, generated_at: new Date().toISOString() })),
-            { onConflict: 'customer_id' }
-          );
+        try {
+          const generated = await generateArchetypes(batch);
+          if (generated.length > 0) {
+            const rows = generated
+              .filter((a) => a.customer_id && a.archetype_name)
+              .map((a) => ({ ...a, generated_at: new Date().toISOString() }));
+
+            if (rows.length > 0) {
+              const { error: upsertError } = await supabase
+                .from('archetypes')
+                .upsert(rows, { onConflict: 'customer_id' });
+
+              if (upsertError) {
+                console.error('Upsert error:', upsertError.message);
+              }
+            }
+          }
+        } catch (batchErr) {
+          console.error(`Batch ${i} failed:`, (batchErr as Error).message);
         }
       }
     }
 
-    const { data: all } = await supabase
+    const { data: all, error: fetchError } = await supabase
       .from('archetypes')
       .select('*, customers(name, city)');
 
+    if (fetchError) throw new Error(fetchError.message);
+
     res.json(all ?? []);
   } catch (err) {
+    console.error('Astrology GET error:', (err as Error).message);
     res.status(400).json({ error: (err as Error).message });
   }
 });
 
-// POST /:customerId/regenerate — force fresh archetype for one customer
 astrologyRouter.post('/:customerId/regenerate', async (req, res) => {
   try {
     const { customerId } = req.params;
 
-    const { data: customer } = await supabase
+    const { data: customer, error: custError } = await supabase
       .from('customer_stats')
       .select('customer_id, name, total_spend, total_orders, days_since_last_order, city')
       .eq('customer_id', customerId)
       .single();
 
-    if (!customer) return res.status(404).json({ error: 'Customer not found' });
+    if (custError || !customer) {
+      return res.status(404).json({ error: 'Customer not found' });
+    }
 
-    const [generated] = await generateArchetypes([customer]);
-    if (!generated) return res.status(500).json({ error: 'Generation failed' });
+    const generated = await generateArchetypes([customer]);
 
-    await supabase.from('archetypes').upsert(
-      { ...generated, generated_at: new Date().toISOString() },
-      { onConflict: 'customer_id' }
-    );
+    if (!generated.length || !generated[0]?.customer_id) {
+      return res.status(500).json({ error: 'AI returned empty or invalid archetype' });
+    }
 
-    res.json(generated);
+    const row = { ...generated[0], generated_at: new Date().toISOString() };
+
+    const { error: upsertError } = await supabase
+      .from('archetypes')
+      .upsert(row, { onConflict: 'customer_id' });
+
+    if (upsertError) throw new Error(upsertError.message);
+
+    res.json(generated[0]);
   } catch (err) {
-    res.status(400).json({ error: (err as Error).message });
+    console.error('Regenerate error:', (err as Error).message);
+    res.status(500).json({ error: (err as Error).message });
   }
 });

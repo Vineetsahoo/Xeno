@@ -187,14 +187,16 @@ export async function generateArchetypes(
       { role: 'system', content: ASTROLOGY_SYSTEM },
       {
         role: 'user',
-        content: JSON.stringify({ customers }),
+        content: `Return a JSON object with a single key "archetypes" containing the array.\n\n${JSON.stringify({ customers })}`,
       },
     ],
   });
 
   const text = res.choices[0]?.message?.content ?? '{}';
   const parsed = JSON.parse(text);
-  return Array.isArray(parsed) ? parsed : parsed.archetypes ?? parsed.customers ?? [];
+
+  const arr = parsed.archetypes ?? parsed.customers ?? parsed.data ?? [];
+  return Array.isArray(arr) ? arr : [];
 }
 
 // ─── Silence Report ──────────────────────────────────────────────────────────
