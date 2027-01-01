@@ -91,6 +91,21 @@ Run two Node services from the same repository. Both need to stay running, so us
 
 Set `NODE_ENV=production` on both. If your host also applies it while building, install with `npm ci --include=dev`, because the build needs Vite. The API serves the built website itself, which keeps the session cookie on one domain. The channel service also needs `CRM_URL`, pointing at the API.
 
+### Keeping the website on Vercel
+
+Set the Vercel project's root directory to `apps/web` and turn on "Include files outside the root directory". Then add `apps/web/vercel.json` so the browser still sees one origin:
+
+```json
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://YOUR-API-HOST/api/:path*" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ]
+}
+```
+
+On the API, set `WEB_ORIGIN` to the Vercel address. This route has not been tested yet, so try it on a preview deployment first.
+
 ### Upgrading from version 1
 
 Point `DATABASE_URL` at the Postgres behind your Supabase project and start the API. The old tables are upgraded in place, and existing rows go into a workspace nobody can open yet. Sign up, then claim it:
