@@ -1,0 +1,36 @@
+@layer page {
+  .auth { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #000; color: var(--ink); }
+  .auth__form { display: grid; grid-template-rows: auto 1fr; padding: 26px clamp(20px, 5vw, 80px) 40px; }
+  .auth__brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; justify-self: start; }
+  .auth__brand svg { color: var(--lime); }
+  .auth__body { align-self: center; width: 100%; max-width: 480px; margin: 40px auto; }
+  .auth h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); letter-spacing: -0.05em; margin-bottom: 14px; }
+  .auth__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .auth .input { min-height: 50px; }
+  .auth__password { position: relative; }
+  .auth__password .input { padding-right: 52px; }
+  .auth__password .icon-btn { position: absolute; right: 5px; top: 33px; }
+  .auth__password > a { position: absolute; right: 0; top: 0; font-size: 0.875rem; color: var(--dim); text-decoration: underline; text-underline-offset: 4px; }
+  .auth__sample { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .auth__other { color: var(--dim); text-align: center; }
+  .auth__other a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 5px; }
+  .auth__stage { position: relative; overflow: clip; display: grid; place-items: start center;
+    background: linear-gradient(90deg, #000, transparent 30%), repeating-linear-gradient(90deg, transparent 0 calc(16.66% - 1px), #0006 calc(16.66% - 1px) 16.66%), linear-gradient(#000 12%, #1c2e00 62%, #5a9100 118%); }
+  .label { perspective: 1200px; width: min(58%, 47vh); }
+  .label__swing { transform-origin: 50% 0; will-change: transform; }
+  .label__thread { display: block; width: 2px; height: calc(15vh + 34px); margin: 0 auto -34px; background: linear-gradient(90deg, #f3f7ea, #8d9a78); position: relative; z-index: 1; }
+  .label svg { width: 100%; filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.55)); }
+  .label__stitch { transition: clip-path 500ms var(--ease-out); transform-box: fill-box; }
+
+  @media (max-width: 860px) {
+    .auth { grid-template-columns: minmax(0, 1fr); }
+    .auth__stage { order: -1; height: 210px; background: linear-gradient(#000, #1c2e00 70%, #3d6600); }
+    .auth__stage { place-items: start end; padding-right: 26px; }
+    .label { width: 168px; margin-top: -40px; }
+    .label__thread { height: 70px; }
+    .auth__form { padding-top: 20px; }
+    .auth__brand { position: absolute; top: 20px; left: 20px; z-index: 2; }
+    .auth__body { margin: 24px auto; align-self: start; }
+  }
+  @media (max-width: 460px) { .auth__pair { grid-template-columns: minmax(0, 1fr); } }
+}

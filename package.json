@@ -1,5 +1,30 @@
 {
-  "dependencies": {
-    "lucide-react": "^1.18.0"
+  "name": "wear-theory-crm",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,channel,web -c green,yellow,magenta \"npm run dev -w @wear-theory/api\" \"npm run dev -w @wear-theory/channel\" \"npm run dev -w @wear-theory/web\"",
+    "build": "npm run build -w @wear-theory/web",
+    "start": "npm run start -w @wear-theory/api",
+    "start:channel": "npm run start -w @wear-theory/channel",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:migrate": "npm run migrate -w @wear-theory/api",
+    "db:claim": "npm run claim -w @wear-theory/api --"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
   }
 }
