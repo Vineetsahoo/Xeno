@@ -1,9 +1,0 @@
-{
-  "name": "@wear-theory/shared",
-  "version": "2.0.0",
-  "private": true,
-  "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc --noEmit", "test": "tsx --test src/*.test.ts" },
-  "dependencies": { "zod": "^4.0.0" }
-}
