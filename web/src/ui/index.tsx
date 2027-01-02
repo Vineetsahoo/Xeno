@@ -2,12 +2,8 @@ import { X } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import LatticeLoader from './react-bits/LatticeLoader/LatticeLoader.tsx';
 
+export { Dissolve } from './Dissolve.tsx';
 export { Logo } from './Logo.tsx';
-
-/** Dissolving type. The second copy is decoration, so screen readers get one. */
-export const Melt = ({ children }: { children: string }) => (
-  <span className="melt"><span>{children}</span><span aria-hidden="true">{children}</span></span>
-);
 
 export function Field({ label, error, hint, children, ...input }: { label: ReactNode; error?: string; hint?: ReactNode; children?: (id: string) => ReactNode } & Omit<ComponentProps<'input'>, 'children'>) {
   const id = useId();

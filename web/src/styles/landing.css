@@ -7,7 +7,7 @@
 
   .hero { position: relative; height: 100svh; min-height: 700px; max-height: 1180px; overflow: clip; background: radial-gradient(60% 52% at 50% 74%, #34421e 0, #141b0a 52%, #000 100%); }
   .hero__copy { position: relative; z-index: 3; display: grid; justify-items: center; text-align: center; padding: clamp(92px, 12.5svh, 140px) 18px 0; pointer-events: none; } .hero__copy button, .hero__copy a { pointer-events: auto; }
-  .hero__title { font-size: clamp(3.25rem, min(9vw, 14svh), 9.75rem); letter-spacing: -0.07em; line-height: 0.86; } .hero__title > span { display: inline-block; white-space: nowrap; }
+  .hero__title { font-size: clamp(3.25rem, min(9vw, 14svh), 9.75rem); letter-spacing: -0.052em; line-height: 0.86; } .hero__title > span { display: inline-block; white-space: nowrap; }
   .hero__copy > p { max-width: 46ch; margin: 20px 0 22px; color: #cdd5bd; font-size: 1.0625rem; text-wrap: balance; } .hero__go { justify-content: center; }
   .hero__go .btn:not(.btn--lime) { background: #1d2512; }
   .hero__stage { position: absolute; inset: 50% 0 0; z-index: 1; }
