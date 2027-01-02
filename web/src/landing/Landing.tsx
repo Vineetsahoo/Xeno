@@ -12,7 +12,7 @@ import { Runway } from '../gl/Runway.tsx';
 import { api } from '../lib/api.ts';
 import { curtain } from '../lib/curtain.ts';
 import { useSession } from '../lib/session.tsx';
-import { Logo, Melt, useToast } from '../ui/index.tsx';
+import { Dissolve, Logo, useToast } from '../ui/index.tsx';
 import ScrollVelocity from '../ui/react-bits/ScrollVelocity/ScrollVelocity.tsx';
 import { Days, Drop, Parts, Screens } from './scenes.tsx';
 
@@ -126,7 +126,7 @@ export default function Landing() {
       <main id="content">
         <section className="hero">
           <div className="hero__copy">
-            <h1 className="hero__title"><span>Remember</span> <span>who <Melt>wears it</Melt></span></h1>
+            <h1 className="hero__title"><span>Remember</span> <span>who <Dissolve>wears it</Dissolve></span></h1>
             <p>Wear Theory is a small CRM for fashion labels. Orders, fittings and conversations stay with the person they belong to.</p>
             <div className="row row--wrap hero__go"><button className="btn btn--lime btn--lg" onClick={() => void go()} disabled={busy}>{label}</button>{!me && <Link className="btn btn--lg" to="/signup">Create a workspace</Link>}</div>
           </div>

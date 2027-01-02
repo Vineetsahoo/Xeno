@@ -79,11 +79,10 @@
       linear-gradient(currentColor 0 0) 100% 100% / var(--l) var(--w), linear-gradient(currentColor 0 0) 100% 100% / var(--w) var(--l);
     background-repeat: no-repeat; }
 
-  /* Type that is sharp on top and dissolves below. */
-  .melt { --at: 45%; --blur: 0.085em; position: relative; display: inline-block; color: var(--accent); white-space: nowrap; }
-  .melt > span { display: block; padding: 0 0.3em 0.42em; margin: 0 -0.3em -0.42em; }
-  .melt > span:first-child { mask-image: linear-gradient(#000 calc(var(--at) - 1%), transparent calc(var(--at) + 3%)); }
-  .melt > span:last-child { position: absolute; inset: 0 0 auto; filter: blur(var(--blur)); mask-image: linear-gradient(transparent calc(var(--at) - 8%), #000 calc(var(--at) + 4%), transparent 92%); user-select: none; }
+  /* A word that crumbles from the bottom. */
+  .dissolve { position: relative; display: inline-block; color: var(--accent); white-space: nowrap; }
+  .dissolve > span { display: block; }
+  .dissolve > canvas { position: absolute; top: 0; pointer-events: none; max-width: none; }
 
   .dialog { margin: auto; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 26px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); overflow: auto; overscroll-behavior: contain; transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), overlay 220ms allow-discrete, display 220ms allow-discrete; opacity: 0; transform: translateY(12px) scale(0.98); }
   .dialog[open] { opacity: 1; transform: none; }
