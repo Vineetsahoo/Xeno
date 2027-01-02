@@ -1,68 +1,41 @@
-# Architecture
+# How it works
 
-```
-browser ──/api──> apps/api ──signed POST /send──> apps/channel
-   ^                 │  ^                              │
-   └──live events────┘  └──signed POST /api/receipts───┘
-                     │
-                  Postgres
-```
+One Vercel project serves the site and runs one function. One Postgres database holds everything.
 
-The browser talks to one origin. In development Vite proxies `/api`; in production the API serves the built site.
+## Time does the work
 
-## Data
+Version 2 needed a second service to pretend to be WhatsApp, a scheduler, and an open connection to every browser. All of that is gone. When a campaign is sent, the server decides the whole story at once and saves it with times in the future:
 
-```
-workspaces ─┬─ users ── sessions, password_resets
-            ├─ customers ─┬─ orders
-            │             ├─ notes, tasks, deals
-            │             ├─ archetypes
-            │             └─ communications ── campaigns ── segments
-            └─ (every table above also carries workspace_id)
-```
+| Message to | sent_at | delivered_at | opened_at | clicked_at |
+|---|---|---|---|---|
+| Priya | 10:00:00 | 10:00:04 | 10:00:19 | 10:00:31 |
+| Dev | 10:00:00 | 10:00:06 | | |
 
-`customer_stats` is a view that works out spend, order count, average order, days since the last order and lifecycle stage. Segments run against it, so a shopper's numbers are never stale or stored twice.
+The `deliveries` view compares those times with `now()`. At 10:00:20 it says Priya has opened the message and hasn't clicked. Nobody has to update a row. Client replies work the same way: a reply is a row in `chats` whose time hasn't come yet, and the "typing" dots show when one is less than 20 seconds away.
 
-Migrations are plain SQL in `db/migrations`. The API applies new ones at startup, each in a transaction with its own record.
+A scheduled campaign goes out when somebody next looks at the app, dated to the moment it was due (`sendDue` in `server/modules/campaigns.ts`). The results are the same as if it had run on time.
 
-## Accounts
+To send for real, replace `journey()` in `server/lib/simulate.ts` with a call to your provider, and write those columns from its webhooks.
 
-- Passwords are hashed with scrypt. Sign-in takes the same time whether or not the account exists.
-- A session is a random token in an `HttpOnly`, `SameSite=Lax` cookie (`__Host-` prefixed and `Secure` in production). The database stores only its SHA-256, and signing out deletes the row.
-- Reset links work once and expire in 30 minutes. The token is in the URL fragment, so it never reaches a server log. Using one signs out every other device.
-- Sign-in is limited by address and by email. Writes with an unexpected `Origin` are refused.
-- Sign-up does say when an email is already registered. Hiding that would need email verification.
+## Sending once
 
-Workspace identity comes only from the session. Every query filters on it, and a test tries each route against another workspace's records. Row-level security is on with no policies, which closes the REST API Supabase would otherwise expose. The API connects as the table owner.
+The status check and the change are one `update`, so two clicks leave one winner. The messages are saved in the same transaction, and a unique index allows one for each client in a campaign.
 
-Each account owns one workspace. There are no team members or roles yet.
+## Accounts and workspaces
 
-## Segments
+- Passwords are hashed with scrypt. Session and reset tokens are random, and only their hashes are stored.
+- The session cookie is `HttpOnly`, `Secure` and `SameSite=Lax`. Changes also need an `Origin` that matches the host.
+- Every query takes the workspace from the session. Nothing from a request chooses it.
+- Row-level security is on for every table with no policies, so the database's public API roles, if your host has any, see nothing.
+- Rate limits live in the database, because functions share no memory.
+- A demo is a real workspace that expires after a day. Expired ones are removed when a new one is made.
 
-```json
-{ "match": "all", "conditions": [{ "field": "total_spend", "op": "gt", "value": 5000 }] }
-```
+## The reader
 
-One Zod schema checks these in the browser and the API. `segment-sql.ts` then maps each field and operator to fixed SQL and binds each value.
+`shared/reader.ts` turns a sentence into audience rules, sorts clients into styles and explains silence, using plain rules. If `GROQ_API_KEY` is set, a language model does the first and last of these. Its answer must pass the same Zod schema as anything typed by hand, and the rules take over if it fails.
 
-## Sending a campaign
+## People as pictures
 
-1. **Claim.** One `UPDATE` moves the campaign to `sending` if it is a draft or scheduled. Two clicks, or a click and the scheduler, can't both win.
-2. **Write first.** A `communications` row per recipient is saved in the same transaction. Shoppers who opted out are left out. A unique index allows one row per shopper per campaign.
-3. **Dispatch.** Eight workers hand rows to the channel service. If it can't be reached, those rows are marked failed.
-4. **Receipts.** The channel posts `sent`, `delivered`, `opened`, `clicked` or `failed`, signed with HMAC over the raw body. Reports can arrive late, twice or out of order, so status only moves forward, in one statement.
-5. **Live.** Each change is pushed to open tabs over server-sent events.
-6. **Finish.** When nothing is queued or in flight, the campaign is complete. Messages with no word for ten minutes are marked failed.
+`web/src/ui/Look.tsx` puts two pictures on top of each other: the render and the same render drawn in characters. One number, `--q`, moves the line between them. `fade()` gets that number from the days since the last order.
 
-A 15-second scheduler sends what is due and clears expired sessions, reset links and demo workspaces.
-
-## Language model
-
-Groq is called for audiences, drafts, drop plans, archetypes and silence theories. Replies are checked against a schema. If there is no key, the call fails or the reply doesn't fit, the built-in reader in `packages/shared` answers, and the interface says which one did. Shopper names and contact details are not sent. What someone types into a prompt is.
-
-## Limits, and what would change at scale
-
-- Live events use an in-process emitter and the scheduler runs inside the API, so run **one API instance**. For more, use `LISTEN/NOTIFY` and a job table with `FOR UPDATE SKIP LOCKED`.
-- Dispatch is in memory. If the API restarts mid-send, rows not yet handed over time out and are marked failed. They are not retried.
-- Campaign totals are counted on read. Past a few hundred thousand messages, keep running counters.
-- Rate limits are in memory and per process.
+On the front page, `web/src/gl/Figure.tsx` does it live. It draws the 3D hoodie to a texture, samples that once per cell, and picks a letter for each cell by brightness.

@@ -26,7 +26,8 @@ SOFTWARE.
 
 The license above does not cover these:
 
-- **The Wear Theory name and logo** (`apps/web/src/ui/Logo.tsx`, `apps/web/public/icon.svg`).
-- **React Bits components** in `apps/web/src/ui/react-bits/`, copyright David Haz, under MIT with the Commons Clause. You may use them as part of an application, but not sell or redistribute them on their own. See the [license in that folder](apps/web/src/ui/react-bits/LICENSE.md).
+- **The Wear Theory name and logo** (`web/src/ui/Logo.tsx`, `web/public/icon.svg`).
+- **The mannequin pictures and the 3D hoodie** (`web/public/looks/`). They were made in Blender for this project.
+- **React Bits components** in `web/src/ui/react-bits/`, copyright David Haz, under MIT with the Commons Clause. You may use them as part of an application, but not sell or redistribute them on their own. See the [license in that folder](web/src/ui/react-bits/LICENSE.md).
 - **Funnel Display and Funnel Sans**, installed from npm, under the SIL Open Font License 1.1.
 - **GSAP**, installed from npm, under the [GSAP standard license](https://gsap.com/licensing/).

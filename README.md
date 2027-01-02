@@ -1,14 +1,94 @@
 <div align="center">
-  <img src="apps/web/public/icon.svg" width="84" alt="Wear Theory logo" />
+  <img src="web/public/icon.svg" alt="Wear Theory logo" width="96" height="96">
   <h1>Wear Theory</h1>
-  <p>A CRM for fashion brands. It reads orders, replies and silence, then helps you write to the right shoppers.</p>
+  <p><strong>Remember who wears it.</strong><br>A small CRM for fashion labels, where every client is shown in the last thing they bought.</p>
+  <p>
+    <img alt="Node.js 22.12 or later" src="https://img.shields.io/badge/Node.js-22.12%2B-0b0e05">
+    <img alt="React 19" src="https://img.shields.io/badge/React-19-0b0e05">
+    <img alt="three.js" src="https://img.shields.io/badge/three.js-WebGL-0b0e05">
+    <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-0b0e05">
+    <a href="LICENSE.md"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-a8ff00"></a>
+  </p>
+  <p>
+    <a href="https://wear-theory-crm.vercel.app">Live site</a> |
+    <a href="#features">Features</a> |
+    <a href="#run-it-on-your-computer">Run it</a> |
+    <a href="#put-it-online">Put it online</a> |
+    <a href="docs/architecture.md">How it works</a>
+  </p>
 </div>
 
-![The landing page: sewing patterns pass through a scan line and come out as finished garments](docs/images/landing.jpg)
+![The front page: "Remember who wears it" over a curved wall of mannequins that turn from grey prints into colour as they pass a green scan line](docs/images/landing.webp)
 
-## Run it
+## Why Wear Theory
 
-You need Node 20.19 or newer. There is no database to install and no key to sign up for.
+Most CRMs turn people into rows of text. Wear Theory makes that the warning sign:
+
+- A client who bought last week is in full colour.
+- After three quiet weeks, their picture starts to turn into characters, from the ground up.
+- By day 120 they are all text, until someone writes to them.
+
+![A mannequin in a lime hoodie drawn entirely in text characters, with the real cloth showing through where the pointer is](docs/images/text.webp)
+
+**It is a demo, and it says so.** The label, its 60 clients and their replies are made up. Nothing is sent to a real phone or inbox. Everything else is real: accounts, a database, and data that stays when you change it.
+
+## Screenshots
+
+These show the real app, filled with the sample label.
+
+| Today | Inbox |
+|---|---|
+| ![Today, with four clients waiting for a reply, sales by month and follow-ups](web/public/screens/today.webp) | ![A conversation about a fitting, with the client's picture and history beside it](web/public/screens/inbox.webp) |
+| **Clients** | **One client** |
+| ![A wall of clients, each shown in the last thing they bought](web/public/screens/clients.webp) | ![A client page with their wardrobe, last messages and history](web/public/screens/client.webp) |
+| **Campaigns** | **Insights** |
+| ![Campaign results, with each recipient returning from text to colour](web/public/screens/campaign.webp) | ![Fifteen silent clients, with a likely reason and a first line to send](web/public/screens/insights.webp) |
+
+<p align="center">
+  <img src="web/public/screens/today-phone.webp" alt="Today on a phone" width="30%">
+  <img src="web/public/screens/clients-phone.webp" alt="Clients on a phone" width="30%">
+  <img src="web/public/screens/insights-phone.webp" alt="Insights on a phone" width="30%">
+</p>
+
+## Features
+
+| Area | What you get |
+|---|---|
+| **Today** | Who is waiting for an answer, sales by month, what you promised, and who is fading |
+| **Inbox** | Conversations with suggested replies. Clients type and answer, based on what you wrote |
+| **Clients** | A wall or a list, search, filters, CSV import and export. Each page has a wardrobe, notes, follow-ups and an opt-out switch |
+| **Pipeline** | Styling, fittings and made-to-measure, as cards you drag from enquiry to won |
+| **Campaigns** | Draft, preview on a phone, schedule, or hold the button to send. Then watch people come back into colour |
+| **Audiences** | Ask in a sentence, such as "Spent over ₹25,000, quiet for 60 days", and get rules you can edit |
+| **Plan a drop** | Three waves for a launch, starting with the people who care most, saved as drafts |
+| **Insights** | Silent clients with a likely reason, nine buying styles, and which channel people open |
+| **Your account** | Sign up, sign in, password reset, other devices, sample data on or off |
+| **The demo** | One click, no sign-up. Every visitor gets a private copy for a day, with five things to try |
+
+## Built with
+
+| Part | Tools |
+|---|---|
+| The site | React, Vite, GSAP, Lenis, three.js, and seven [React Bits](https://reactbits.dev) components |
+| The server | Express, Zod, TypeScript |
+| Data | PostgreSQL. On your computer it runs inside the server, so there is nothing to install |
+| Pictures | Eight garments and a bare mannequin, modelled and rendered in Blender for this project |
+| Hosting | One Vercel project and one Neon database |
+
+```mermaid
+flowchart LR
+  B[Browser] -->|pages and pictures| S[Vercel static files]
+  B -->|/api| F[One Vercel Function<br>Express]
+  F --> D[(Neon Postgres)]
+  F -.->|optional| G[Groq, for drafts]
+  F -.->|optional| M[SMTP, for password resets]
+```
+
+There is no background worker. [docs/architecture.md](docs/architecture.md) explains how campaigns still unfold over time.
+
+## Run it on your computer
+
+You need Node.js 22.12 or later.
 
 ```bash
 git clone https://github.com/Vineetsahoo/Xeno.git
@@ -17,115 +97,53 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and choose **Look around first** for a private copy of the sample brand, or create a workspace.
-
-Locally, the API keeps its data in an embedded Postgres under `.data/`. Delete that folder to start again.
-
-## What it does
-
-| | |
-|---|---|
-| **Today** | A year of revenue, who is drifting off, follow-ups due, and opens and clicks as they happen |
-| **Shoppers** | Search, filter, CSV import and export. Each profile has orders, messages, notes, tags and an opt-out switch |
-| **Segments** | Type "Loyalists inactive 45 days" and get editable conditions with a live headcount |
-| **Campaigns** | Draft, preview on a phone, send now or schedule, then follow the results live |
-| **Drop planner** | A three-wave launch plan for a collection, saved as drafts |
-| **Board** | One-to-one work such as styling and fittings, from enquiry to won |
-| **Follow-ups** | Dated reminders, linked to a shopper if you want |
-| **Shopper astrology** | Nine archetypes read from how people buy |
-| **Silence report** | Shoppers who have never opened a message, why that might be, and what to try |
-
-<table>
-  <tr>
-    <td><img src="docs/images/signup.jpg" alt="Sign up, with a woven label that fills in as you type" /></td>
-    <td><img src="docs/images/today.jpg" alt="The Today page with monthly revenue and live activity" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/campaign.jpg" alt="Campaign results with a phone preview" /></td>
-    <td><img src="docs/images/astrology.jpg" alt="The constellation of shopper archetypes" /></td>
-  </tr>
-</table>
-
-WhatsApp, SMS, email and RCS are **simulated**. `apps/channel` reports believable deliveries, opens and clicks, but no message reaches a real person. To send for real, replace that service with one that calls your provider and keeps the same signed callback.
-
-## How it is laid out
-
-```
-apps/
-  web/        React 19 and Vite: landing page, accounts, the app
-  api/        Express 5: sessions, CRM routes, scheduler, live events
-  channel/    The stand-in for WhatsApp, SMS, email and RCS
-packages/
-  shared/     Types, validation and the built-in reader, used by all three
-db/
-  migrations/ Plain SQL, applied in order when the API starts
-docs/
-  architecture.md
-```
-
-[docs/architecture.md](docs/architecture.md) explains how a send works, how workspaces are kept apart and what would change at scale.
+Open http://localhost:5173 and choose **Try the demo**. Data is kept in `.data/`. Delete that folder to start again.
 
 ## Settings
 
-Copy `apps/api/.env.example` to `apps/api/.env` when you need any of these.
+All are optional on your computer. Copy `.env.example` to `.env` to use them.
 
-| Variable | What it is for |
+| Name | What it does |
 |---|---|
-| `DATABASE_URL` | Your own Postgres, including Supabase. Required in production |
-| `DATABASE_CA` | Your provider's CA certificate, if it is not publicly trusted. Supabase needs this |
-| `WEB_ORIGIN` | The address people open in the browser |
-| `CHANNEL_SECRET` | Signs traffic between the API and the channel service. Required in production, and the same value in both |
-| `CHANNEL_SERVICE_URL` | Where the channel service runs |
-| `GROQ_API_KEY` | Uses a language model for drafts and audiences. Without it, built-in rules do the same jobs |
-| `SMTP_URL`, `MAIL_FROM` | Password reset emails. Without them, reset links print to the console in development |
-| `TRUST_PROXY` | How many proxies sit in front of the API. Usually `1` when hosted |
+| `DATABASE_URL` | Uses this Postgres instead of the built-in one. Required online |
+| `GROQ_API_KEY` | Lets a language model write drafts and read audiences. Without it, built-in rules do both |
+| `SMTP_URL`, `MAIL_FROM` | Sends password reset emails. On your computer, the link is printed in the terminal instead |
+
+Client names and contact details are never sent to the language model.
 
 ## Put it online
 
-Run two Node services from the same repository. Both need to stay running, so use a host such as Render, Railway or Fly rather than serverless functions.
+1. Make a database at [Neon](https://neon.com) and copy its pooled connection string.
+2. In Vercel, import this repository. Leave the root directory empty. `vercel.json` has the build settings.
+3. Add `DATABASE_URL` under Settings, Environment Variables.
+4. Deploy. The build creates the tables, and later builds only run new files from `db/`.
 
-| Service | Build | Start |
-|---|---|---|
-| App and API | `npm ci && npm run build` | `npm start` |
-| Channel | `npm ci` | `npm run start:channel` |
+To use reset emails, add `SMTP_URL` and `MAIL_FROM` too. Until then, the page says that resets are not set up.
 
-Set `NODE_ENV=production` on both. If your host also applies it while building, install with `npm ci --include=dev`, because the build needs Vite. The API serves the built website itself, which keeps the session cookie on one domain. The channel service also needs `CRM_URL`, pointing at the API.
-
-### Keeping the website on Vercel
-
-Set the Vercel project's root directory to `apps/web` and turn on "Include files outside the root directory". Then add `apps/web/vercel.json` so the browser still sees one origin:
-
-```json
-{
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "https://YOUR-API-HOST/api/:path*" },
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
-  ]
-}
-```
-
-On the API, set `WEB_ORIGIN` to the Vercel address. This route has not been tested yet, so try it on a preview deployment first.
-
-### Upgrading from version 1
-
-Point `DATABASE_URL` at the Postgres behind your Supabase project and start the API. The old tables are upgraded in place, and existing rows go into a workspace nobody can open yet. Sign up, then claim it:
+## Tests
 
 ```bash
-npm run db:claim -- you@example.com
+npm run check   # types
+npm test        # rules, accounts, and every route against a real Postgres engine
+npm run build
 ```
 
-Take a backup first. `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `VITE_API_URL` are no longer used.
+The tests check, among other things, that one workspace can't read or change another, and that a campaign can be sent only once.
 
-## Commands
+## Where things are
 
-| | |
+| Folder | What is in it |
 |---|---|
-| `npm run dev` | All three apps, with reload |
-| `npm test` | API and reader tests, on an in-memory Postgres |
-| `npm run typecheck` | Types, across every workspace |
-| `npm run build` | The production website |
-| `npm run db:migrate` | Migrations only, without starting the API |
+| `web/src/landing` | The front page |
+| `web/src/app` | The six screens |
+| `web/src/gl` | The curved wall, the figure made of text, and ASCII type |
+| `web/src/auth` | Sign in, sign up and the woven label |
+| `server/modules` | The API, one file for each area |
+| `server/db/brand.ts` | The sample label: who they are and what they said |
+| `shared` | Types, validation and the plain-English reader |
+| `db` | Database changes, in order |
+| `scripts` | The Vercel build |
 
-## Contributing and license
+## Contributing and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The code is under the [MIT License](LICENSE.md), which also lists third-party parts with their own terms.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The code is under the [MIT licence](LICENSE.md). Some parts, such as the logo and the React Bits components, have their own terms, listed there.
